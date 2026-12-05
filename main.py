@@ -86,6 +86,7 @@ gender_map = {
 @app.get("/", include_in_schema=False)
 def home():
     return FileResponse(BASE_DIR / "index.html")
+    
 # ---------------------------------
 # 7. Prediction Route
 # ---------------------------------
