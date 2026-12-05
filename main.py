@@ -1,4 +1,4 @@
-
+from fastapi.responses import FileResponse
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import pandas as pd
@@ -83,14 +83,9 @@ gender_map = {
 # 6. Home Route
 # ---------------------------------
 
-@app.get("/")
+@app.get("/", include_in_schema=False)
 def home():
-
-    return {
-        "message": "Customer Churn API is running successfully!"
-    }
-
-
+    return FileResponse(BASE_DIR / "index.html")
 # ---------------------------------
 # 7. Prediction Route
 # ---------------------------------
